@@ -1,7 +1,7 @@
 <section class="partners hairline-top" id="partners" aria-labelledby="partners-heading">
   <div class="container partners-layout">
     <div class="partners-intro">
-      <p class="eyebrow eyebrow--muted">Our partner</p>
+      <p class="eyebrow eyebrow--muted">Our partners</p>
       <h2 id="partners-heading">Working together<br />on AI preparedness.</h2>
     </div>
     <div class="partner-logos">
@@ -10,6 +10,12 @@
           <img class="blue-dot" src="/partners/blue-dot.svg" alt="BlueDot Impact" width="1003" height="133" />
         </div>
         <span class="partner-link">bluedot.org <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="partner" href="https://www.chathamhouse.org/" aria-label="Visit Chatham House">
+        <div class="logo-space">
+          <img class="chatham-house" src="/partners/chatham-house.svg" alt="Chatham House: The Royal Institute of International Affairs" width="212" height="58" />
+        </div>
+        <span class="partner-link">chathamhouse.org <span aria-hidden="true">↗</span></span>
       </a>
     </div>
   </div>
@@ -25,10 +31,9 @@
 
   .partners-layout {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
+    grid-template-columns: 1fr 2fr;
     align-items: center;
-    gap: clamp(48px, 7vw, 112px);
+    gap: clamp(32px, 4vw, 64px);
   }
 
   h2 {
@@ -38,7 +43,8 @@
   }
 
   .partner-logos {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .partner {
@@ -46,8 +52,12 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;
-    padding: 12px 0;
+    padding: 12px clamp(20px, 2.5vw, 36px);
     text-decoration: none;
+  }
+
+  .partner + .partner {
+    border-left: 1px solid var(--hairline);
   }
 
   .logo-space {
@@ -59,12 +69,17 @@
   }
 
   img {
+    max-width: 100%;
     height: auto;
   }
 
   .blue-dot {
     width: 280px;
     filter: brightness(0);
+  }
+
+  .chatham-house {
+    width: 248px;
   }
 
   .partner-link {
@@ -90,36 +105,22 @@
   @media (max-width: 900px) {
     .partners-layout {
       grid-template-columns: 1fr;
-      gap: clamp(32px, 4vw, 64px);
     }
 
     .partners-intro {
       text-align: left;
-    }
-
-    .partner-logos {
-      justify-content: flex-start;
-    }
-
-    .partner {
-      align-items: flex-start;
-      padding-inline: 0;
     }
   }
 
   @media (max-width: 540px) {
     .partner {
       min-width: 0;
-      padding: 8px 0;
+      padding: 8px 12px;
       gap: 12px;
     }
 
     .logo-space {
       height: 56px;
-    }
-
-    .blue-dot {
-      width: 220px;
     }
 
     .partner-link {

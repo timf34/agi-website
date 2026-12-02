@@ -70,6 +70,11 @@ export const participants = [
 
 export const advisors = [
   {
+    name: 'Leo Varadkar',
+    title: 'Former Taoiseach of Ireland',
+    url: 'https://en.wikipedia.org/wiki/Leo_Varadkar',
+  },
+  {
     name: 'Eduard Heger',
     title: '10th Prime Minister of the Slovak Republic',
     photo: '/AdvisoryCouncilPhotos/eduard_heger.jpg',
@@ -106,7 +111,12 @@ export const advisors = [
   },
   {
     name: 'Alex Krasodomski',
-    title: 'Director, Digital Society Programme',
+    title: 'Director, Digital Society Programme at Chatham House',
+  },
+  {
+    name: 'Erin Meryl McGurk',
+    title: 'Co-founder, Egoist Machines (YC)',
+    url: 'https://erinmerylstudy.com/',
   },
 ];
 
