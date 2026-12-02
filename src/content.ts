@@ -115,7 +115,7 @@ export const advisors = [
   },
   {
     name: 'Erin Meryl McGurk',
-    title: 'Co-founder and education content producer with 1.5m followers',
+    title: 'Co-founder and education content producer',
     url: 'https://erinmerylstudy.com/',
   },
 ];
