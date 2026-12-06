@@ -31,7 +31,7 @@ export const work = {
     },
     {
       label: 'Broadcast',
-      text: 'We film selected exercises and release them, so the public can watch leaders work through decisions that would otherwise stay abstract.',
+      text: 'We film some of our exercises and release them, so the public can watch leaders work through decisions that would otherwise stay abstract. Participants always know in advance whether an exercise will be filmed.',
     },
     {
       label: 'Equip',
