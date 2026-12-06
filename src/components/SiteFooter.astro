@@ -14,8 +14,15 @@ const year = new Date().getFullYear();
     <a class="mark" href="/">
       <img src="/logo.png" alt={site.name} width="1648" height="288" />
     </a>
+    <nav class="links" aria-label="Footer">
+      <a class="tlink" href="/#work">Our work</a>
+      <a class="tlink" href="/#pilot">Pilot</a>
+      <a class="tlink" href="/#partners">Partners</a>
+      <a class="tlink" href="/#advisory-council">People</a>
+      <a class="tlink" href="/#updates">Updates</a>
+    </nav>
     <a class="mail tlink" href={`mailto:${site.email}`}>{site.email}</a>
-    <span class="legal">© {year} · <a class="tlink" href="#partners">Our partners</a></span>
+    <span class="legal">© {year} {site.name}</span>
   </div>
 </footer>
 
@@ -43,6 +50,17 @@ const year = new Date().getFullYear();
     width: auto;
   }
 
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
   .mail {
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -63,6 +81,10 @@ const year = new Date().getFullYear();
   /* black source PNG → white on dark backgrounds */
   .inverse .mark img {
     filter: brightness(0) invert(1);
+  }
+
+  .inverse .links {
+    color: rgba(247, 249, 252, 0.65);
   }
 
   .inverse .mail {

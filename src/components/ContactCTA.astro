@@ -1,26 +1,31 @@
 ---
-import { site, status } from '../content';
+import { site, contact } from '../content';
 
 interface Props {
   inverse?: boolean;
-  align?: 'left' | 'center';
 }
 
-const { inverse = false, align = 'left' } = Astro.props;
+const { inverse = false } = Astro.props;
+const mailto = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 ---
 
-<div class:list={['cta-block', `align-${align}`, { inverse }]}>
-  <p class="eyebrow reveal">{status.eyebrow}</p>
-  <p class="statement reveal">{status.text}</p>
-  <p class="ask reveal" style="--reveal-delay: 0.1s">{status.ask}</p>
-  <p class="reveal" style="--reveal-delay: 0.2s">
-    <a
-      class:list={['btn', inverse ? 'btn--inverse' : 'btn--solid']}
-      href={`mailto:${site.email}`}
-    >
-      Get involved <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </p>
+<!-- Three ways in: hosts, funders and press each get their own route. -->
+<div class:list={['cta-block', { inverse }]}>
+  <p class="eyebrow reveal">{contact.eyebrow}</p>
+  <h2 class="statement reveal">{contact.statement}</h2>
+  <ul class="routes">
+    {
+      contact.routes.map((route, i) => (
+        <li class="route reveal" style={`--reveal-delay:${0.1 + i * 0.1}s`}>
+          <h3 class="route-title">{route.title}</h3>
+          <p class="route-text">{route.text}</p>
+          <a class="route-link" href={mailto(route.subject)}>
+            Get in touch <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </div>
 
 <style>
@@ -28,26 +33,88 @@ const { inverse = false, align = 'left' } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 46rem;
   }
 
-  .align-center {
-    align-items: center;
-    text-align: center;
-    margin-inline: auto;
+  .statement {
+    max-width: 24ch;
   }
 
-  .ask {
+  .routes {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
+    margin-top: clamp(16px, 2.5vw, 32px);
+  }
+
+  .route {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-top: 1px solid var(--hairline-strong);
+    padding-top: 1.2rem;
+  }
+
+  .route-title {
+    font-size: 1.35rem;
+  }
+
+  .route-text {
     color: var(--slate);
-    max-width: 34rem;
+    font-size: 1rem;
+    max-width: 30ch;
   }
 
-  .inverse .statement {
-    color: var(--paper-cool);
+  .route-link {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cobalt);
+  }
+
+  .route-link .arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+
+  .route-link:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .route-link:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+
+  .inverse .statement,
+  .inverse .route-title {
+    color: var(--white);
   }
 
   .inverse .eyebrow,
-  .inverse .ask {
+  .inverse .route-text {
     color: rgba(247, 249, 252, 0.65);
+  }
+
+  .inverse .route {
+    border-top-color: var(--hairline-inverse);
+  }
+
+  .inverse .route-link {
+    color: var(--paper-cool);
+  }
+
+  .inverse .route-link:focus-visible {
+    outline-color: var(--paper-cool);
+  }
+
+  @media (max-width: 760px) {
+    .routes {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

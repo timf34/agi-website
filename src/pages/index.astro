@@ -8,7 +8,7 @@ import AdvisoryCouncil from '../components/AdvisoryCouncil.astro';
 import NameList from '../components/NameList.astro';
 import Partners from '../components/Partners.astro';
 import Speakers from '../components/Speakers.astro';
-import { site, hero, about, whyNow, firstExercise, format, advisors, team } from '../content';
+import { site, hero, proof, about, work, pilot, film, next, advisors, team, speakers } from '../content';
 ---
 
 <Base title={`${site.name}: Preparing leaders for an age of advanced AI`}>
@@ -26,11 +26,31 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
         <div class="container hero-inner">
           <h1 class="display reveal">{hero.headline}</h1>
           <p class="hero-sub reveal" style="--reveal-delay:.12s">{hero.sub}</p>
-          <p class="reveal" style="--reveal-delay:.24s">
-            <a class="btn btn--inverse" href="#initiative">
-              Explore the initiative <span class="arrow" aria-hidden="true">↓</span>
+          <p class="hero-actions reveal" style="--reveal-delay:.24s">
+            <a class="btn btn--inverse" href="#work">
+              Our work <span class="arrow" aria-hidden="true">↓</span>
             </a>
+            <a class="hero-link tlink" href="#contact">Work with us <span aria-hidden="true">→</span></a>
           </p>
+        </div>
+      </section>
+
+      <!-- PROOF: the pilot at a glance, continuing the dark hero -->
+      <section class="proof" aria-label="The pilot exercise at a glance">
+        <div class="container">
+          <p class="eyebrow proof-eyebrow reveal">{proof.eyebrow}</p>
+          <ul class="proof-items">
+            {
+              proof.items.map((item, i) => (
+                <li class="proof-item reveal" style={`--reveal-delay:${0.1 + i * 0.1}s`}>
+                  <span class="proof-figure">
+                    {item.figure === 'participants' ? speakers.length : item.figure}
+                  </span>
+                  <span class="proof-label">{item.label}</span>
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </section>
     </main>
@@ -39,48 +59,30 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
   <Partners />
 
   <!-- LIGHT EDITORIAL BODY -->
-  <section class="section" id="initiative">
+  <section class="section" id="mission">
     <div class="container two-col">
       <p class="eyebrow eyebrow--muted reveal">{about.eyebrow}</p>
       <div>
-        <h2 class="statement reveal" style="--reveal-delay:.1s">{about.statement}</h2>
-        <p class="body-copy reveal" style="--reveal-delay:.2s">{about.body}</p>
-        <p class="body-copy reveal" style="--reveal-delay:.3s">{about.publicUnderstanding}</p>
+        <h2 class="statement statement--wide reveal" style="--reveal-delay:.1s">{about.statement}</h2>
+        {
+          about.body.map((text, i) => (
+            <p class="body-copy reveal" style={`--reveal-delay:${0.2 + i * 0.1}s`}>{text}</p>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="section hairline-top" id="why-now">
+  <section class="section hairline-top" id="work">
     <div class="container two-col">
-      <p class="eyebrow eyebrow--muted reveal">{whyNow.eyebrow}</p>
-      <div>
-        <h2 class="statement reveal" style="--reveal-delay:.1s">{whyNow.statement}</h2>
-        <p class="body-copy reveal" style="--reveal-delay:.2s">{whyNow.body}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section hairline-top" id="first-exercise">
-    <div class="container two-col">
-      <p class="eyebrow eyebrow--muted reveal">{firstExercise.eyebrow}</p>
-      <div>
-        <h2 class="statement reveal" style="--reveal-delay:.1s">{firstExercise.statement}</h2>
-        <p class="body-copy reveal" style="--reveal-delay:.2s">{firstExercise.body}</p>
-        <p class="body-copy reveal" style="--reveal-delay:.3s">{firstExercise.publication}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section hairline-top" id="format">
-    <div class="container two-col">
-      <p class="eyebrow eyebrow--muted reveal">How the exercise works</p>
+      <p class="eyebrow eyebrow--muted reveal">{work.eyebrow}</p>
       <div class="steps">
         {
-          format.map((step, i) => (
+          work.pillars.map((pillar, i) => (
             <div class="step reveal" style={`--reveal-delay:${0.1 + i * 0.12}s`}>
               <span class="step-num">0{i + 1}</span>
-              <h3 class="step-title">{step.label}</h3>
-              <p class="body-copy">{step.text}</p>
+              <h3 class="step-title">{pillar.label}</h3>
+              <p class="body-copy">{pillar.text}</p>
             </div>
           ))
         }
@@ -88,10 +90,52 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
     </div>
   </section>
 
-  <section class="section hairline-top" id="speakers">
+  <!-- THE PILOT: case study, then the people who took part -->
+  <section class="section hairline-top" id="pilot">
     <div class="container two-col">
-      <p class="eyebrow eyebrow--muted reveal">Participants</p>
+      <p class="eyebrow eyebrow--muted reveal">{pilot.eyebrow}</p>
+      <div>
+        <h2 class="statement reveal" style="--reveal-delay:.1s">{pilot.statement}</h2>
+        {
+          pilot.body.map((text, i) => (
+            <p class="body-copy reveal" style={`--reveal-delay:${0.2 + i * 0.1}s`}>{text}</p>
+          ))
+        }
+      </div>
+    </div>
+    <div class="container two-col pilot-people" id="participants">
+      <p class="eyebrow eyebrow--muted reveal">{pilot.participantsLabel}</p>
       <Speakers />
+    </div>
+  </section>
+
+  <!-- THE FILM on navy: the trailer embed belongs here at launch -->
+  <section class="section dark-panel" id="film">
+    <div class="container two-col">
+      <p class="eyebrow reveal">{film.eyebrow}</p>
+      <div>
+        <h2 class="statement reveal" style="--reveal-delay:.1s">{film.statement}</h2>
+        <p class="body-copy reveal" style="--reveal-delay:.2s">{film.body}</p>
+        <p class="film-action reveal" style="--reveal-delay:.3s">
+          <a class="btn btn--inverse" href="#updates">
+            {film.cta} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="container two-col">
+      <p class="eyebrow eyebrow--muted reveal">{next.eyebrow}</p>
+      <div>
+        <h2 class="statement reveal" style="--reveal-delay:.1s">{next.statement}</h2>
+        {
+          next.body.map((text, i) => (
+            <p class="body-copy reveal" style={`--reveal-delay:${0.2 + i * 0.1}s`}>{text}</p>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -111,8 +155,8 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
 
   <EmailSignup />
 
-  <!-- CTA on navy, echoing the hero -->
-  <section class="section cta-panel" id="contact">
+  <!-- CONTACT on navy, echoing the hero -->
+  <section class="section dark-panel" id="contact">
     <div class="container">
       <ContactCTA inverse />
     </div>
@@ -233,7 +277,7 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
 
   .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: 84svh;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -319,8 +363,70 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
   }
 
   .hero-sub {
-    max-width: 34rem;
-    font-size: 1.05rem;
+    max-width: 36rem;
+    font-size: 1.1rem;
+    color: rgba(247, 249, 252, 0.78);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .hero-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247, 249, 252, 0.72);
+  }
+
+  .hero-link:hover {
+    color: var(--white);
+  }
+
+  /* pilot facts, continuing the dark hero */
+  .proof {
+    position: relative;
+    border-top: 1px solid var(--hairline-inverse);
+    padding-block: clamp(28px, 3.5vw, 40px) clamp(44px, 6vw, 72px);
+  }
+
+  .proof-eyebrow {
+    color: rgba(247, 249, 252, 0.6);
+  }
+
+  .proof-items {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .proof-figure {
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 5vw, 3.75rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    font-variant-numeric: lining-nums;
+  }
+
+  .proof-label {
+    max-width: 24ch;
+    font-size: 0.95rem;
+    line-height: 1.45;
     color: rgba(247, 249, 252, 0.72);
   }
 
@@ -335,6 +441,20 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
   .statement {
     max-width: 30ch;
     margin-bottom: 1.4rem;
+  }
+
+  /* the mission statement is a long sentence: give it a wider measure */
+  .statement--wide {
+    max-width: 34ch;
+  }
+
+  .body-copy + .body-copy {
+    margin-top: 1rem;
+  }
+
+  .pilot-people {
+    margin-top: clamp(48px, 6vw, 88px);
+    scroll-margin-top: 24px;
   }
 
   .steps {
@@ -360,9 +480,25 @@ import { site, hero, about, whyNow, firstExercise, format, advisors, team } from
     margin: 0.6rem 0 0.5rem;
   }
 
-  .cta-panel {
+  .dark-panel {
     background: var(--navy);
     color: var(--paper-cool);
+  }
+
+  .dark-panel .eyebrow {
+    color: rgba(247, 249, 252, 0.65);
+  }
+
+  .dark-panel .statement {
+    color: var(--white);
+  }
+
+  .dark-panel .body-copy {
+    color: rgba(247, 249, 252, 0.72);
+  }
+
+  .film-action {
+    margin-top: 2rem;
   }
 
   @media (max-width: 760px) {

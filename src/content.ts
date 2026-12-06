@@ -1,72 +1,83 @@
-// Shared copy for all concepts: deliberately sparse.
+// Shared copy for the whole site.
 
 export const site = {
   name: 'AI Global Initiative',
   email: 'team@aiglobalinitiative.org',
+  description:
+    'AI Global Initiative runs high-level AI crisis simulations with political leaders, security officials and chief executives, so that the people making the decisions have already rehearsed them together.',
 };
 
 export const hero = {
   headline: 'Preparing leaders for an age of advanced AI.',
-  alt: 'A public exercise in AI preparedness.',
-  question:
-    'How will institutions respond when AI capabilities move faster than expected?',
-  sub: 'AI Global Initiative brings influential leaders together to rehearse realistic AI crises. Our first exercise takes place in late November.',
+  sub: 'We are building the world’s leading institution for high-level AI crisis simulations, so that when a serious AI crisis comes, the people making the decisions have already rehearsed it together.',
+};
+
+// Headline facts from the pilot, shown directly under the hero.
+// The participant count is filled in from the `speakers` list below.
+export const proof = {
+  eyebrow: 'Pilot exercise · Chatham House, London · 25 November 2026',
+  items: [
+    { figure: '2', label: 'former prime ministers at the table' },
+    { figure: 'participants', label: 'senior leaders from government, security and industry' },
+    { figure: '4', label: 'months from first grant to exercise' },
+    // Uncomment once COBR has cleared a public mention of its observers.
+    // { figure: '4', label: 'observers from COBR, the UK’s national crisis unit' },
+  ],
 };
 
 export const about = {
   eyebrow: 'Our mission',
   statement:
-    'When a serious AI crisis occurs, the people making consequential decisions should have had the opportunity to rehearse them together.',
-  body: 'We want AI crisis simulations to become a regular part of how governments and institutions prepare for advanced AI. Our exercises help leaders identify what they can do now to prevent a crisis or reduce its consequences.',
-  publicUnderstanding: 'By filming selected exercises and sharing what we learn, we also aim to improve public understanding.',
+    'Our ambition is to strengthen preparedness, build political will and improve public understanding – helping prevent serious AI crises and respond effectively when they occur.',
+  body: [
+    'A serious AI crisis could demand head-of-government decisions within hours. The people making those decisions should have confronted them before a real emergency, and that preparation needs a dedicated institution.',
+    'AI Global Initiative runs high-level crisis simulations with political leaders, security officials and chief executives, grounded in AI safety research.',
+  ],
 };
 
-export const whyNow = {
-  eyebrow: 'Why Now',
-  statement:
-    'The implications of increasingly capable AI are arriving faster than institutions are preparing for them.',
-  body: 'A realistic crisis exercise helps leaders explore gaps in information, responsibility and coordination, and identify preparations they can advance today.',
+export const work = {
+  eyebrow: 'What we do',
+  pillars: [
+    {
+      label: 'Rehearse',
+      text: 'We bring heads of government, ministers, security chiefs and chief executives into a professionally designed scenario. It unfolds through news bulletins, briefings and consequential decisions made under real uncertainty.',
+    },
+    {
+      label: 'Broadcast',
+      text: 'We film our exercises and release them, so the public can watch leaders work through decisions that would otherwise stay abstract.',
+    },
+    {
+      label: 'Equip',
+      text: 'Each exercise is designed to surface gaps in protocols and responsibilities. We share what we learn with participating governments and institutions, and connect officials with the experts who can help them act on it.',
+    },
+  ],
 };
 
-export const firstExercise = {
-  eyebrow: 'The first exercise',
-  statement: 'Late November',
-  body: 'Influential leaders from government and industry will work through an unfolding AI crisis, making decisions as new information emerges. The exercise will explore where responsibilities are unclear and what effective coordination would require.',
-  publication: 'The filmed exercise and its findings will be published afterwards.',
+export const pilot = {
+  eyebrow: 'The pilot exercise',
+  statement: 'Chatham House, 25 November 2026.',
+  body: [
+    'Our first exercise brought two former prime ministers, former ministers, senior officials and technology leaders to the Chatham House Simulation Centre in London. Together they worked through an unfolding AI loss-of-control incident, making decisions as news bulletins and briefings arrived.',
+    'We went from first grant to exercise in four months, supported by BlueDot Impact and hosted in partnership with Chatham House.',
+  ],
+  participantsLabel: 'Who took part',
 };
 
-export const format = [
-  {
-    label: 'Briefings',
-    text: 'Expert briefings introduce a plausible near-future AI crisis and the decisions participants will face.',
-  },
-  {
-    label: 'Simulation',
-    text: 'Participants work through an escalating crisis, making decisions as new information and simulated news coverage unfold.',
-  },
-  {
-    label: 'Outcomes',
-    text: 'Participants identify preparations they can advance today. The filmed exercise and recommendations will be published afterwards.',
-  },
-];
+export const film = {
+  eyebrow: 'The film',
+  statement: 'The exercise was filmed in full for public release.',
+  body: 'A film of the pilot is in production, following the decisions made in the room as the crisis unfolded. Sign up for updates and we will let you know when it is released.',
+  cta: 'Get updates',
+};
 
-export const scenarios = [
-  'AI-enabled cyberattacks on critical infrastructure',
-  'Dependence on foreign AI infrastructure and supply chains',
-  'AI-driven job displacement and public opposition',
-  'International disagreement over access to advanced AI',
-];
-
-export const participants = [
-  'Political leaders',
-  'Policymakers',
-  'Senior civil servants',
-  'Business executives',
-  'Academics and technical experts',
-  'Journalists',
-  'National security experts',
-  'Civil-society leaders',
-];
+export const next = {
+  eyebrow: 'What comes next',
+  statement: 'AI crisis simulations as a standing feature of the world’s major convenings.',
+  body: [
+    'Our focus for the coming year is the UK and Europe. The UK holds the G20 presidency in 2027 with AI at the heart of its agenda, and we are working towards exercises around the presidency and with EU leaders.',
+    'Each exercise is tailored to its participants, with scenarios that are plausible within the next one to two years.',
+  ],
+};
 
 export const advisors = [
   {
@@ -141,7 +152,7 @@ export const team = [
   },
   {
     name: 'Nikola Moore',
-    title: 'simulation production',
+    title: 'Simulation Production',
     photo: '/TeamPhotos/NikolaMoore.jpeg',
   },
   {
@@ -158,13 +169,29 @@ export const team = [
   },
 ];
 
-export const status = {
-  eyebrow: 'Help build the initiative',
-  text: 'We are building a continuing programme of high-level AI crisis simulations.',
-  ask: 'Get in touch if you would like to support the work or explore hosting a future exercise.',
+export const contact = {
+  eyebrow: 'Work with us',
+  statement: 'We are building a permanent home for this work.',
+  routes: [
+    {
+      title: 'Host an exercise',
+      text: 'Bring a crisis simulation to your convening, government or institution.',
+      subject: 'Hosting an exercise',
+    },
+    {
+      title: 'Support our work',
+      text: 'We are raising funding to grow the team and deliver our next exercises.',
+      subject: 'Supporting AI Global Initiative',
+    },
+    {
+      title: 'Press and media',
+      text: 'For interviews, footage and information about the film.',
+      subject: 'Press enquiry',
+    },
+  ],
 };
 
-// Confirmed speakers, most senior first (bios still to be checked).
+// Pilot participants, most senior first.
 export const speakers: {
   id: string;
   name: string;
