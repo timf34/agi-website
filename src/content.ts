@@ -9,7 +9,7 @@ export const site = {
 
 export const hero = {
   headline: 'Preparing leaders for an age of advanced AI.',
-  sub: 'We are building the world’s leading institution for high-level AI crisis simulations, so that when a serious AI crisis comes, the people making the decisions have already rehearsed it together.',
+  sub: 'We run high-level AI crisis simulations, so that when a serious AI crisis comes, the people making the decisions have already rehearsed it together.',
 };
 
 export const about = {
