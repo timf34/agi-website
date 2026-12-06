@@ -45,7 +45,6 @@ export const pilot = {
   statement: 'Chatham House, 25 November 2026.',
   body: [
     'Our first exercise brought two former prime ministers, former ministers, senior officials and technology leaders to the Chatham House Simulation Centre in London. Together they worked through an unfolding AI loss-of-control incident, making decisions as news bulletins and briefings arrived.',
-    'We went from first grant to exercise in four months, supported by BlueDot Impact and hosted in partnership with Chatham House.',
   ],
   participantsLabel: 'Who took part',
 };
@@ -59,10 +58,9 @@ export const film = {
 
 export const next = {
   eyebrow: 'What comes next',
-  statement: 'AI crisis simulations as a standing feature of the world’s major convenings.',
+  statement: 'We want to run AI crisis simulations with world leaders.',
   body: [
-    'Our focus for the coming year is the UK and Europe. The UK holds the G20 presidency in 2027 with AI at the heart of its agenda, and we are working towards exercises around the presidency and with EU leaders.',
-    'Each exercise is tailored to its participants, with scenarios that are plausible within the next one to two years.',
+    'Every exercise is grounded in AI safety research and built to strengthen preparedness before a real crisis arrives.',
   ],
 };
 
