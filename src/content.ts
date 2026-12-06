@@ -31,7 +31,7 @@ export const work = {
     },
     {
       label: 'Broadcast',
-      text: 'We film our exercises and release them, so the public can watch leaders work through decisions that would otherwise stay abstract.',
+      text: 'We film selected exercises and release them, so the public can watch leaders work through decisions that would otherwise stay abstract.',
     },
     {
       label: 'Equip',
@@ -58,9 +58,9 @@ export const film = {
 
 export const next = {
   eyebrow: 'What comes next',
-  statement: 'We want to run AI crisis simulations with world leaders.',
+  statement: 'A continuing programme of exercises.',
   body: [
-    'Every exercise is grounded in AI safety research and built to strengthen preparedness before a real crisis arrives.',
+    'We are building on the pilot with further exercises, convened by invitation with governments and institutions that want to prepare. Each is designed around the people taking part and the risks that matter most at the time.',
   ],
 };
 
