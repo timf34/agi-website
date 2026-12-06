@@ -159,23 +159,8 @@ export const team = [
 export const contact = {
   eyebrow: 'Work with us',
   statement: 'We are building a permanent home for this work.',
-  routes: [
-    {
-      title: 'Host an exercise',
-      text: 'Bring a crisis simulation to your convening, government or institution.',
-      subject: 'Hosting an exercise',
-    },
-    {
-      title: 'Support our work',
-      text: 'We are raising funding to grow the team and deliver our next exercises.',
-      subject: 'Supporting AI Global Initiative',
-    },
-    {
-      title: 'Press and media',
-      text: 'For interviews, footage and information about the film.',
-      subject: 'Press enquiry',
-    },
-  ],
+  text: 'For press and media, for supporting our work, or if you would like to help in another way, we would love to hear from you.',
+  cta: 'Get in touch',
 };
 
 // Pilot participants, most senior first.
