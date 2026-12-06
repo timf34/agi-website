@@ -12,19 +12,6 @@ export const hero = {
   sub: 'We are building the world’s leading institution for high-level AI crisis simulations, so that when a serious AI crisis comes, the people making the decisions have already rehearsed it together.',
 };
 
-// Headline facts from the pilot, shown directly under the hero.
-// The participant count is filled in from the `speakers` list below.
-export const proof = {
-  eyebrow: 'Pilot exercise · Chatham House, London · 25 November 2026',
-  items: [
-    { figure: '2', label: 'former prime ministers at the table' },
-    { figure: 'participants', label: 'senior leaders from government, security and industry' },
-    { figure: '4', label: 'months from first grant to exercise' },
-    // Uncomment once COBR has cleared a public mention of its observers.
-    // { figure: '4', label: 'observers from COBR, the UK’s national crisis unit' },
-  ],
-};
-
 export const about = {
   eyebrow: 'Our mission',
   statement:

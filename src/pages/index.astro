@@ -8,7 +8,7 @@ import AdvisoryCouncil from '../components/AdvisoryCouncil.astro';
 import NameList from '../components/NameList.astro';
 import Partners from '../components/Partners.astro';
 import Speakers from '../components/Speakers.astro';
-import { site, hero, proof, about, work, pilot, film, next, advisors, team, speakers } from '../content';
+import { site, hero, about, work, pilot, film, next, advisors, team } from '../content';
 ---
 
 <Base title={`${site.name}: Preparing leaders for an age of advanced AI`}>
@@ -32,25 +32,6 @@ import { site, hero, proof, about, work, pilot, film, next, advisors, team, spea
             </a>
             <a class="hero-link tlink" href="#contact">Work with us <span aria-hidden="true">→</span></a>
           </p>
-        </div>
-      </section>
-
-      <!-- PROOF: the pilot at a glance, continuing the dark hero -->
-      <section class="proof" aria-label="The pilot exercise at a glance">
-        <div class="container">
-          <p class="eyebrow proof-eyebrow reveal">{proof.eyebrow}</p>
-          <ul class="proof-items">
-            {
-              proof.items.map((item, i) => (
-                <li class="proof-item reveal" style={`--reveal-delay:${0.1 + i * 0.1}s`}>
-                  <span class="proof-figure">
-                    {item.figure === 'participants' ? speakers.length : item.figure}
-                  </span>
-                  <span class="proof-label">{item.label}</span>
-                </li>
-              ))
-            }
-          </ul>
         </div>
       </section>
     </main>
@@ -277,7 +258,7 @@ import { site, hero, proof, about, work, pilot, film, next, advisors, team, spea
 
   .hero {
     position: relative;
-    min-height: 84svh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -386,48 +367,6 @@ import { site, hero, proof, about, work, pilot, film, next, advisors, team, spea
 
   .hero-link:hover {
     color: var(--white);
-  }
-
-  /* pilot facts, continuing the dark hero */
-  .proof {
-    position: relative;
-    border-top: 1px solid var(--hairline-inverse);
-    padding-block: clamp(28px, 3.5vw, 40px) clamp(44px, 6vw, 72px);
-  }
-
-  .proof-eyebrow {
-    color: rgba(247, 249, 252, 0.6);
-  }
-
-  .proof-items {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: clamp(24px, 4vw, 56px);
-    margin-top: clamp(24px, 3vw, 36px);
-  }
-
-  .proof-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .proof-figure {
-    font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 5vw, 3.75rem);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--white);
-    font-variant-numeric: lining-nums;
-  }
-
-  .proof-label {
-    max-width: 24ch;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: rgba(247, 249, 252, 0.72);
   }
 
   /* editorial body */
