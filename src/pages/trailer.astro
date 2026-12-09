@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+const videoId = '1TdF4jr-RiOiBxeCixCLMRokI242ve5GD';
+---
+<Base title="Trailer | AI Global Initiative" description="Watch the trailer for our pilot AI crisis simulation at Chatham House.">
+  <SiteHeader />
+  <main id="main" class="container trailer">
+    <p class="eyebrow">Chatham House · 25 November 2026</p>
+    <h1 class="display">Watch the trailer.</h1>
+    <p class="intro">A look inside our first AI crisis simulation, bringing together political leaders, senior officials and technology leaders to rehearse an unfolding AI crisis.</p>
+    <iframe src={`https://drive.google.com/file/d/${videoId}/preview`} title="AI Global Initiative pilot trailer" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="details">
+      <span>Trailer · 1 min 50 sec</span>
+      <a href={`https://drive.google.com/file/d/${videoId}/view`} target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+    </div>
+    <div class="next">
+      <a href="/#pilot">About the pilot →</a>
+      <a href="/#updates">Get updates on the full film →</a>
+    </div>
+  </main>
+  <SiteFooter />
+</Base>
+<style>
+  .trailer { padding-top: clamp(120px, 15vw, 180px); padding-bottom: clamp(64px, 8vw, 100px); }
+  h1 { margin: 16px 0 24px; }
+  .intro { max-width: 65ch; margin-bottom: 36px; color: var(--slate); }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--navy); }
+  .details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 16px; font-size: 0.875rem; color: var(--slate); }
+  .next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; color: var(--blue); }
+  a { text-underline-offset: 4px; }
+</style>
