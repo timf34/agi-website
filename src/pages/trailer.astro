@@ -20,7 +20,6 @@ import SiteFooter from '../components/SiteFooter.astro';
     <div id="player" hidden>
       <iframe title="AI Global Initiative pilot trailer" allow="autoplay; fullscreen" allowfullscreen></iframe>
       <div class="details">
-        <span>Trailer · 1 min 50 sec</span>
         <a target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
       </div>
     </div>
@@ -78,7 +77,7 @@ import SiteFooter from '../components/SiteFooter.astro';
   .trailer { padding-top: clamp(88px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 100px); }
   h1 { margin: 12px 0 24px; }
   iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--navy); }
-  .details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 16px; font-size: 0.875rem; color: var(--slate); }
+  .details { text-align: right; margin-top: 16px; font-size: 0.875rem; color: var(--slate); }
   .next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; color: var(--blue); }
   a { text-underline-offset: 4px; }
 </style>
