@@ -2,17 +2,27 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-const videoId = '1TdF4jr-RiOiBxeCixCLMRokI242ve5GD';
 ---
 <Base title="Trailer | AI Global Initiative" description="Watch the trailer for our pilot AI crisis simulation at Chatham House.">
   <SiteHeader />
   <main id="main" class="container trailer">
     <p class="eyebrow">Chatham House · 25 November 2026</p>
     <h1 class="display">Watch the trailer.</h1>
-    <iframe src={`https://drive.google.com/file/d/${videoId}/preview`} title="AI Global Initiative pilot trailer" allow="autoplay; fullscreen" allowfullscreen></iframe>
-    <div class="details">
-      <span>Trailer · 1 min 50 sec</span>
-      <a href={`https://drive.google.com/file/d/${videoId}/view`} target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+    <form id="access" method="post">
+      <label for="password">Enter your password to watch this private preview.</label>
+      <div class="controls">
+        <input id="password" type="password" autocomplete="current-password" maxlength="128" required />
+        <button type="submit">Watch trailer →</button>
+      </div>
+      <p role="alert"></p>
+      <noscript>Please enable JavaScript to watch the trailer.</noscript>
+    </form>
+    <div id="player" hidden>
+      <iframe title="AI Global Initiative pilot trailer" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div class="details">
+        <span>Trailer · 1 min 50 sec</span>
+        <a target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+      </div>
     </div>
     <div class="next">
       <a href="/#pilot">About the pilot →</a>
@@ -21,7 +31,50 @@ const videoId = '1TdF4jr-RiOiBxeCixCLMRokI242ve5GD';
   </main>
   <SiteFooter />
 </Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#access')!;
+  const player = document.querySelector<HTMLElement>('#player')!;
+  const input = form.querySelector('input')!;
+  const button = form.querySelector('button')!;
+  const alert = form.querySelector('[role="alert"]')!;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    alert.textContent = '';
+    try {
+      const result = await fetch('/api/trailer', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: input.value })
+      });
+      if (result.status === 401) {
+        alert.textContent = 'Incorrect password. Please try again.';
+        input.select();
+        return;
+      }
+      if (!result.ok) throw new Error();
+      const { id } = await result.json();
+      if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error();
+      const url = 'https://drive.google.com/file/d/' + id;
+      player.querySelector('iframe')!.src = url + '/preview';
+      player.querySelector('a')!.href = url + '/view';
+      input.value = '';
+      form.hidden = true;
+      player.hidden = false;
+    } catch {
+      alert.textContent = 'The preview is temporarily unavailable. Please try again shortly.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
 <style>
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; max-width: 520px; }
+  input, button { font: inherit; font-size: 1rem; padding: 12px 18px; border: 1px solid var(--slate); border-radius: 4px; }
+  input { min-width: 0; flex: 1 1 240px; }
+  button { background: var(--navy); color: white; cursor: pointer; }
+  button:hover { background: var(--blue); }
+  button:disabled { opacity: .65; cursor: wait; }
+  [role="alert"] { color: #982b25; }
   .trailer { padding-top: clamp(88px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 100px); }
   h1 { margin: 12px 0 24px; }
   iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--navy); }
