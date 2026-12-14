@@ -1,5 +1,5 @@
-import { get, put } from '@vercel/blob';
-import { createHash, scrypt, timingSafeEqual } from 'node:crypto';
+import { get } from '@vercel/blob';
+import { scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
 const derive = promisify(scrypt);
@@ -16,11 +16,6 @@ export default {
     const body = await request.text();
     if (body.length > 1024) return reply(413);
     try {
-      // One-time provisioning accepts only the exact precommitted private configuration.
-      if (createHash('sha256').update(body).digest('hex') === 'ab60d52f98d5b329d9adf3c7ec3f1a158ae4d2c76883c36b34e39178123387a8') {
-        await put(path, body, { access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json' });
-        return reply(201);
-      }
       const { password } = JSON.parse(body);
       if (typeof password !== 'string' || !password || password.length > 128) return reply(401);
       const record = await get(path, { access: 'private' });
