@@ -1,0 +1,54 @@
+name: Publish AIGI homepage at 23h55 GMT on 16 December 2026
+on:
+  push:
+    branches: [schedule-launch-20261216]
+permissions:
+  contents: write
+  statuses: read
+jobs:
+  launch:
+    if: github.repository == 'timf34/agi-website' && github.actor == 'timf34'
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    env:
+      RELEASE: e5d52d2b5bbf6bc55bcff11b40a9246c4b55db7a
+      BASE: 4f46742f0f86e677d9a15cd7a2e637881fc0e175
+      API: repos/timf34/agi-website
+    steps:
+      - name: Verify Vercel preview and production branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api "$API/git/ref/heads/main" --jq .object.sha)" = "$BASE"
+          test "$(gh api "$API/commits/$RELEASE/status" --jq '.statuses[] | select(.context=="Vercel") | .state' | head -1)" = success
+      - name: Wait until 23:55 UTC
+        run: |
+          set -eu
+          start=$(date -u -d '2026-12-16 23:55:00 UTC' +%s)
+          while (( $(date +%s) < start )); do
+            seconds=$((start - $(date +%s)))
+            echo "$(date -u) — $seconds seconds to release"
+            if (( seconds > 0 )); then sleep "$((seconds > 600 ? 600 : seconds))"; fi
+          done
+      - name: Fast-forward main to the tested release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          start=$(date -u -d '2026-12-16 23:55:00 UTC' +%s)
+          now=$(date +%s)
+          (( now >= start && now < start + 600 ))
+          test "$(gh api "$API/git/ref/heads/main" --jq .object.sha)" = "$BASE"
+          gh api --method PATCH "$API/git/refs/heads/main" -f sha="$RELEASE" -F force=false --jq .object.sha
+      - name: Verify the live homepage
+        run: |
+          for i in {1..60}; do
+            if curl -fsSL --max-time 10 "https://www.aiglobalinitiative.org/?launch-check=$i" -o /tmp/home.html && grep -q 'data-video="XR3lM6oUnjk"' /tmp/home.html && grep -q 'id="email-signup"' /tmp/home.html; then
+              echo "Trailer and signup live at $(date -u)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Could not confirm the production deployment"
+          exit 1
