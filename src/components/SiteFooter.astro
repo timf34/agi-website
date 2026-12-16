@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
     <a class="mail tlink" href={`mailto:${site.email}`}>{site.email}</a>
     <span class="legal">© {year} {site.name}</span>
   </div>
-  {Astro.url.pathname === '/' && (
+  {['/', '/letter', '/letter/'].includes(Astro.url.pathname) && (
     <div class="container">
       <p id="signup-privacy" tabindex="-1">* To unsubscribe or have your email address deleted, email <a href={`mailto:${site.email}?subject=Email%20updates`}>{site.email}</a>.</p>
     </div>
