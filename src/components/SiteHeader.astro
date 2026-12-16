@@ -14,15 +14,15 @@ const { inverse = false } = Astro.props;
       <img src="/logo.png" alt={site.name} width="1648" height="288" />
     </a>
     <nav aria-label="Primary">
-      {Astro.url.pathname === '/' ? (
-        <a class="nav-link tlink letter" href="/letter">Our letter</a>
-      ) : (
-        <a class="nav-link tlink" href="/#work">Our work</a>
-      )}
+      <a class="nav-link tlink" href="/#work">Our work</a>
       <a class="nav-link tlink" href="/#pilot">Pilot</a>
       <a class="nav-link tlink" href="/#advisory-council">People</a>
       <a class="nav-link tlink" href="/#contact">Contact</a>
-      <a class="nav-link cta" href="/#updates">Get updates</a>
+      {Astro.url.pathname === '/' ? (
+        <a class="nav-link cta" href="/letter">Our letter</a>
+      ) : (
+        <a class="nav-link cta" href="/#updates">Get updates</a>
+      )}
     </nav>
   </div>
 </header>
@@ -89,16 +89,9 @@ const { inverse = false } = Astro.props;
     color: var(--paper-cool);
   }
 
-  .letter { font-weight: 700; white-space: nowrap; }
-
-  @media (max-width: 760px) {
-    .nav-link:not(.cta):not(.letter) {
+  @media (max-width: 640px) {
+    .nav-link:not(.cta) {
       display: none;
     }
-  }
-  @media (max-width: 490px) {
-    .letter ~ .cta { display: none; }
-    .bar { gap: 10px; }
-    .wordmark img { max-width: 43vw; height: auto; }
   }
 </style>
