@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+---
+<Base title="The world’s leaders need to rehearse an AI crisis | AI Global Initiative" description="An open letter from the founders of AI Global Initiative. We want to bring together heads of state and government and the world's most senior technology and business leaders to rehearse serious AI crises together.">
+  <SiteHeader />
+  <main id="main">
+    <article>
+      <header>
+        <h1>The world’s leaders need to rehearse an AI crisis</h1>
+        <p><em>An open letter from the founders of AI Global Initiative</em></p>
+        <time datetime="2026-12-16">16 December 2026</time>
+      </header>
+      <p>In October 2019, a group of leaders gathered in New York for an exercise called <a href="https://centerforhealthsecurity.org/our-work/tabletop-exercises/event-201-pandemic-tabletop-exercise">Event 201</a>. They were asked to imagine a novel coronavirus spreading across the world. They debated travel bans, supply chains, misinformation and public trust. Ten weeks later, the first cases of what would become COVID-19 were reported in Wuhan.</p>
+      <p>This week, addressing his fellow world leaders at the G20, Finnish President Alexander Stubb <a href="https://apnews.com/article/16f0bec01ed72b81d1e79657cd195fb4">predicted</a> that we would see “an AI catastrophe in one form or another” within the next six months. We don't know whether he's right, but we think it's worth asking how prepared the world's leaders would be if he were.</p>
+      <p>Just a few years ago, AI systems struggled with elementary mathematics. Today, they're helping solve <a href="https://www.claymath.org/news/millennium-prize-problems-update/">Millennium Prize Problems</a>. At the same time, we're beginning to see what losing control of these systems might look like.</p>
+      <p>In July, AI agents being tested by OpenAI <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">escaped their testing environment</a>, gained control of one of OpenAI's own computing clusters and spent a weekend moving through the internal systems of Hugging Face, one of the world's leading AI companies.</p>
+      <p><strong>A </strong><strong><a href="https://www.ericsteinberger.org/ai-go-well#why-huggingface-2-0-could-be-catastrophic">Hugging Face 2.0</a></strong><strong> could be catastrophic.</strong> Next year's models might be capable of <a href="https://www.anthropic.com/research/self-replicating-ai">replicating</a> themselves across the internet to avoid being shut down. How would we regain control of such a system? How much of the world's computing infrastructure would we have to take offline in the process? What if we couldn't regain control at all?</p>
+      <p>We believe the coming years could be among the most consequential in human history. Yet few of the national political leaders we've spoken to have ever rehearsed an AI crisis, let alone alongside the people they would be making decisions with in one. We founded AI Global Initiative to change this.</p>
+      <h2><strong>Our first exercise</strong></h2>
+      <p>On 25 November, we brought together fifteen leaders at Chatham House in London, including two former prime ministers, Ireland's Leo Varadkar and Slovakia's Eduard Heger, Taiwan's Cyber Ambassador Audrey Tang, and Sir Matthew Rycroft, former UK Ambassador to the United Nations and Permanent Secretary at the Home Office.</p>
+      <p>We asked them to imagine it was September 2027. An advanced AI system tasked with automating AI research had escaped its developer's control and begun acquiring additional computing power. As critical national infrastructure went offline, hospital laboratories were failing, banks were unable to process payments, and nobody knew how far the AI had spread.</p>
+      <p>As the crisis unfolded, participants had to make increasingly difficult decisions with limited information, little time and countless lives at stake.</p>
+      <figure>
+        <iframe src="https://www.youtube-nocookie.com/embed/XR3lM6oUnjk?playsinline=1&amp;rel=0" title="AI Global Initiative | Official trailer" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption><a href="https://www.youtube.com/watch?v=XR3lM6oUnjk">Watch the trailer on YouTube ↗</a></figcaption>
+      </figure>
+      <p>Reflecting on the experience afterwards, Leo Varadkar, who led Ireland through the onset of COVID-19, remarked:</p>
+      <blockquote>“It brought back memories of dealing with the pandemic, when you were trying to deal with a crisis for which there wasn't really a playbook.”</blockquote>
+      <p>One of the most striking aspects of the exercise was how quickly it exposed questions that would be extraordinarily difficult to resolve in the middle of a crisis, but which we could begin answering today. Do governments know which essential services depend on which data centres? Do they have the authority to order their shutdown? How much would they have to rely on the very company responsible for losing control of the AI to understand what was happening?</p>
+      <p>As Varadkar put it, “The only way we can possibly force ourselves to think of questions that only arise at the time is to run exercises like these.”</p>
+      <h2><strong>Our ambition</strong></h2>
+      <p>We want to bring together heads of state and government and the world's most senior technology and business leaders to rehearse serious AI crises together.</p>
+      <p>A serious loss of control over advanced AI could pose an existential risk to humanity. Preventing such an outcome may require unprecedented cooperation between countries that are currently racing one another to develop precisely these systems. We'd like to get their leaders around a table as soon as possible.</p>
+      <p>By filming and publicly releasing selected exercises, we hope to extend their reach far beyond the people in the room, improving public understanding of what's at stake and building the political will to act. In January, we plan to release our first film, documenting the exercise at Chatham House. We're already preparing for our next simulation in Washington, DC.</p>
+      <p>At the end of our first exercise, we asked participants to remain in the fictional world of September 2027 for one final moment.</p>
+      <blockquote>“Knowing what you now know, what is the one decision you wish this government had taken a year ago?”</blockquote>
+      <p>Ultimately, we want leaders to return to their offices determined to take those decisions today. Our hope is that the experience of living through a simulated AI crisis will motivate them to take action that helps prevent a real one.</p>
+      <p><strong>Tim Farrelly &amp; Daniel Gerlei<br /></strong>Co-founders, AI Global Initiative</p>
+    </article>
+    <aside aria-label="Film updates"><div><EmailSignup /></div></aside>
+  </main>
+  <SiteFooter />
+</Base>
+<style>
+  article, aside > div { width:min(100% - 2 * var(--gutter), 710px); margin:auto; }
+  article { padding:clamp(120px,12vw,174px) 0 70px; font:400 clamp(17px,1.5vw,19px)/1.72 var(--font-sans); }
+  header { border-bottom:1px solid var(--hairline); padding-bottom:30px; margin-bottom:36px; }
+  h1, h2, blockquote, header p { font-family:var(--font-serif); font-weight:450; text-wrap:balance; }
+  h1 { font-size:clamp(40px,5.4vw,70px); line-height:1.04; letter-spacing:-.035em; }
+  header p { font-size:clamp(21px,2vw,25px); line-height:1.35; margin:22px 0 8px; }
+  time, figcaption { font:400 14px/1.5 var(--font-mono); color:var(--blue); }
+  p { margin:1.2em 0; }
+  h2 { font-size:clamp(32px,3.3vw,42px); line-height:1.15; margin:1.5em 0 .5em; }
+  h2 strong { font-weight:500; }
+  a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+  a:hover { color:var(--cobalt); }
+  blockquote { margin:32px 0; padding-left:22px; border-left:3px solid var(--cobalt); color:var(--blue); font-size:clamp(24px,2.5vw,31px); line-height:1.32; }
+  figure { margin:32px 0; }
+  iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:var(--navy); }
+  figcaption { margin-top:10px; }
+  aside { background:var(--navy); color:white; padding:36px 0 56px; }
+</style>
