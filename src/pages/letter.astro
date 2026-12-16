@@ -28,7 +28,10 @@ import EmailSignup from '../components/EmailSignup.astro';
         <figcaption><a href="https://www.youtube.com/watch?v=XR3lM6oUnjk">Watch the trailer on YouTube ↗</a></figcaption>
       </figure>
       <p>Reflecting on the experience afterwards, Leo Varadkar, who led Ireland through the onset of COVID-19, remarked:</p>
-      <blockquote>“It brought back memories of dealing with the pandemic, when you were trying to deal with a crisis for which there wasn't really a playbook.”</blockquote>
+      <figure class="quotation">
+        <blockquote>“It brought back memories of dealing with the pandemic, when you were trying to deal with a crisis for which there wasn't really a playbook.”</blockquote>
+        <figcaption>Leo Varadkar, former Taoiseach of Ireland</figcaption>
+      </figure>
       <p>One of the most striking aspects of the exercise was how quickly it exposed questions that would be extraordinarily difficult to resolve in the middle of a crisis, but which we could begin answering today. Do governments know which essential services depend on which data centres? Do they have the authority to order their shutdown? How much would they have to rely on the very company responsible for losing control of the AI to understand what was happening?</p>
       <p>As Varadkar put it, “The only way we can possibly force ourselves to think of questions that only arise at the time is to run exercises like these.”</p>
       <h2><strong>Our ambition</strong></h2>
@@ -36,7 +39,10 @@ import EmailSignup from '../components/EmailSignup.astro';
       <p>A serious loss of control over advanced AI could pose an existential risk to humanity. Preventing such an outcome may require unprecedented cooperation between countries that are currently racing one another to develop precisely these systems. We'd like to get their leaders around a table as soon as possible.</p>
       <p>By filming and publicly releasing selected exercises, we hope to extend their reach far beyond the people in the room, improving public understanding of what's at stake and building the political will to act. In January, we plan to release our first film, documenting the exercise at Chatham House. We're already preparing for our next simulation in Washington, DC.</p>
       <p>At the end of our first exercise, we asked participants to remain in the fictional world of September 2027 for one final moment.</p>
-      <blockquote>“Knowing what you now know, what is the one decision you wish this government had taken a year ago?”</blockquote>
+      <figure class="quotation">
+        <blockquote>“Knowing what you now know, what is the one decision you wish this government had taken a year ago?”</blockquote>
+        <figcaption>AI Global Initiative, closing question to participants at Chatham House</figcaption>
+      </figure>
       <p>Ultimately, we want leaders to return to their offices determined to take those decisions today. Our hope is that the experience of living through a simulated AI crisis will motivate them to take action that helps prevent a real one.</p>
       <p><strong>Tim Farrelly &amp; Daniel Gerlei<br /></strong>Co-founders, AI Global Initiative</p>
     </article>
@@ -57,8 +63,10 @@ import EmailSignup from '../components/EmailSignup.astro';
   h2 strong { font-weight:500; }
   a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
   a:hover { color:var(--cobalt); }
-  blockquote { margin:32px 0; color:var(--blue); font-size:clamp(24px,2.5vw,31px); line-height:1.32; }
+  blockquote { font-style:italic; margin:32px 0; color:var(--blue); font-size:clamp(24px,2.5vw,31px); line-height:1.32; }
   figure { margin:32px 0; }
+  .quotation blockquote { margin:0; }
+  .quotation figcaption { font:500 14px/1.5 var(--font-sans); color:var(--blue); margin-top:12px; }
   iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:var(--navy); }
   figcaption { margin-top:10px; }
   aside { background:var(--navy); color:white; padding:36px 0 56px; }
