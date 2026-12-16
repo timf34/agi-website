@@ -24,9 +24,18 @@ const year = new Date().getFullYear();
     <a class="mail tlink" href={`mailto:${site.email}`}>{site.email}</a>
     <span class="legal">© {year} {site.name}</span>
   </div>
+  {Astro.url.pathname === '/' && (
+    <div class="container">
+      <p id="signup-privacy" tabindex="-1">* To unsubscribe or have your email address deleted, email <a href={`mailto:${site.email}?subject=Email%20updates`}>{site.email}</a>.</p>
+    </div>
+  )}
 </footer>
 
 <style>
+  #signup-privacy { margin-top:24px; padding-top:16px; border-top:1px solid var(--hairline); color:var(--blue); font-size:13px; overflow-wrap:anywhere; }
+  #signup-privacy a { text-decoration:underline; }
+  #signup-privacy:target { color:var(--ink); }
+
   .site-footer {
     border-top: 1px solid var(--hairline);
     padding-block: clamp(28px, 4vw, 44px);

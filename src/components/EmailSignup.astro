@@ -1,26 +1,22 @@
 ---
 import { consentText } from '../../lib/signup.js';
 ---
-<section class="section hairline-top" id="updates" aria-labelledby="updates-heading">
-  <div class="container signup-grid">
-    <p class="eyebrow eyebrow--muted">Stay informed</p>
-    <div class="signup-content">
-      <h2 class="statement" id="updates-heading">Be part of what comes next.</h2>
-      <p class="intro">Get updates on our films, findings and future AI crisis simulations.</p>
+<section id="updates" aria-labelledby="updates-heading">
+      <h2 id="updates-heading">Get the full film in your inbox when it’s released.</h2>
       <form id="email-signup" aria-describedby="signup-privacy">
         <label for="signup-email">Email address</label>
         <div class="input-row">
-          <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+          <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Your email address" maxlength="254" required />
           <button class="btn btn--solid" type="submit">Sign up</button>
         </div>
         <div class="trap" aria-hidden="true"><label for="signup-website">Leave this field blank</label><input id="signup-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        <label class="consent"><input type="checkbox" name="consent" required /><span>{consentText}</span></label>
-        <p class="privacy" id="signup-privacy">Your email is stored privately for AIGI updates. To leave the list or request deletion, email <a href="mailto:team@aiglobalinitiative.org?subject=Unsubscribe">team@aiglobalinitiative.org</a>.</p>
+        <div class="consent">
+          <input id="signup-consent" type="checkbox" name="consent" required />
+          <span><label for="signup-consent">{consentText}</label><a href="#signup-privacy" aria-label="How to unsubscribe or delete your email" title="Unsubscribe or delete your email">*</a></span>
+        </div>
         <p class="message" id="signup-message" role="status" aria-live="polite" tabindex="-1"></p>
         <noscript><p>Please enable JavaScript to use this form, or email <a href="mailto:team@aiglobalinitiative.org?subject=Subscribe%20to%20AIGI%20updates">team@aiglobalinitiative.org</a> to join the list.</p></noscript>
       </form>
-    </div>
-  </div>
 </section>
 <script>
   const form = document.querySelector<HTMLFormElement>('#email-signup');
@@ -51,21 +47,25 @@ import { consentText } from '../../lib/signup.js';
   });
 </script>
 <style>
-  .signup-grid { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: clamp(24px, 5vw, 80px); }
-  .signup-content { max-width: 44rem; }
-  .intro { color: var(--slate); margin: 1rem 0 2rem; }
-  form > label { display: block; font-size: 1rem; }
+  section { border-top:1px solid var(--hairline-inverse); padding-top:18px; scroll-margin-top:20px; }
+  h2 { font:550 1rem/1.4 var(--font-sans); }
+  form > label:first-child { position:absolute; clip-path:inset(50%); }
   .input-row { display: flex; gap: .75rem; margin: .5rem 0 1.25rem; }
   input[type="email"] { min-width: 0; flex: 1; border: 1px solid var(--hairline-strong); border-radius: 0; background: var(--white); color: var(--ink); padding: .9rem 1rem; font: inherit; }
   input:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
   .input-row button { flex-shrink: 0; }
   button:disabled { opacity: .65; cursor: wait; }
-  form > .consent { display: flex; align-items: flex-start; gap: .75rem; font-size: .875rem; }
-  .consent input { margin-top: .3rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--cobalt); }
-  .privacy { margin-top: 1rem; color: var(--slate); font-size: .875rem; overflow-wrap: anywhere; }
+  .consent { display:flex; align-items:center; gap:9px; font-size:13px; line-height:1.45; color:#c1cee1; }
+  .consent input { flex-shrink:0; width:16px; height:16px; accent-color:var(--cobalt); }
+  .consent label, .consent input { cursor:pointer; }
+  .consent a { display:inline-block; text-align:center; width:24px; line-height:24px; margin-left:-7px; color:inherit; font-size:inherit; text-decoration:none; }
   .message { margin-top: 1rem; min-height: 1.65em; font-size: 1rem; }
   .message[data-error] { color: #a11b26; }
   .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (max-width: 760px) { .signup-grid { grid-template-columns: 1fr; gap: 20px; } }
-  @media (max-width: 480px) { .input-row { flex-direction: column; } .input-row button { justify-content: center; } }
+  .input-row { gap:6px; margin:12px 0; }
+  .input-row button { padding:12px 18px; background:var(--cobalt); color:white; }
+  .input-row button:hover { background:#1843b1; }
+  input[type=email] { font-size:16px; padding:12px; }
+  .message:empty { display:none; }
+  .message[data-error] { color:#ffb7aa; }
 </style>
