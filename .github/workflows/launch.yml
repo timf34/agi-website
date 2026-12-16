@@ -1,4 +1,4 @@
-name: Publish AIGI homepage at 23h55 GMT on 16 December 2026
+name: Publish AIGI homepage at 23h50 GMT on 16 December 2026
 on:
   push:
     branches: [schedule-launch-20261216]
@@ -22,10 +22,10 @@ jobs:
           set -eu
           test "$(gh api "$API/git/ref/heads/main" --jq .object.sha)" = "$BASE"
           test "$(gh api "$API/commits/$RELEASE/status" --jq '.statuses[] | select(.context=="Vercel") | .state' | head -1)" = success
-      - name: Wait until 23:55 UTC
+      - name: Wait until 23:50 UTC
         run: |
           set -eu
-          start=$(date -u -d '2026-12-16 23:55:00 UTC' +%s)
+          start=$(date -u -d '2026-12-16 23:50:00 UTC' +%s)
           while (( $(date +%s) < start )); do
             seconds=$((start - $(date +%s)))
             echo "$(date -u) — $seconds seconds to release"
@@ -36,7 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          start=$(date -u -d '2026-12-16 23:55:00 UTC' +%s)
+          start=$(date -u -d '2026-12-16 23:50:00 UTC' +%s)
           now=$(date +%s)
           (( now >= start && now < start + 600 ))
           test "$(gh api "$API/git/ref/heads/main" --jq .object.sha)" = "$BASE"
