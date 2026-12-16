@@ -15,7 +15,7 @@ const { inverse = false } = Astro.props;
     </a>
     <nav aria-label="Primary">
       {Astro.url.pathname === '/' ? (
-        <a class="nav-link letter" href="/letter">Our letter <span aria-hidden="true">→</span></a>
+        <a class="nav-link tlink letter" href="/letter">Our letter</a>
       ) : (
         <a class="nav-link tlink" href="/#work">Our work</a>
       )}
@@ -89,22 +89,7 @@ const { inverse = false } = Astro.props;
     color: var(--paper-cool);
   }
 
-  .inverse .letter {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 14px;
-    background: var(--paper-cool);
-    color: var(--navy);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-    line-height: 1.25;
-    border-radius: 3px;
-  }
-
-  .letter span { font: 16px/1 var(--font-sans); }
-  .letter:hover, .letter:focus-visible { background: var(--pale); }
+  .letter { font-weight: 700; white-space: nowrap; }
 
   @media (max-width: 760px) {
     .nav-link:not(.cta):not(.letter) {
@@ -114,7 +99,6 @@ const { inverse = false } = Astro.props;
   @media (max-width: 490px) {
     .letter ~ .cta { display: none; }
     .bar { gap: 10px; }
-    .inverse .letter { padding: 10px; gap: 5px; letter-spacing: .08em; }
     .wordmark img { max-width: 43vw; height: auto; }
   }
 </style>
